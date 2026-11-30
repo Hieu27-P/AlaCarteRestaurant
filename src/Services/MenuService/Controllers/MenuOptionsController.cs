@@ -1,5 +1,6 @@
 ﻿using MenuService.Models;
-using MenuService.ViewModels;
+using MenuService.DTOs.Menu.MenuItems;
+using MenuService.DTOs.Menu.OptionGroups;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -23,20 +24,20 @@ namespace MenuService.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(MenuOptionDto dto)
+        public async Task<IActionResult> Create(CreateOptionRequest request)
         {
-            var groupExists = await _db.MenuOptionGroups.AnyAsync(g => g.Id == dto.OptionGroupId);
+            var groupExists = await _db.MenuOptionGroups.AnyAsync(g => g.Id == request.OptionGroupId);
             if (!groupExists)
             {
-                return BadRequest(new { message = $"Nhóm tùy chọn có ID = {dto.OptionGroupId} không tồn tại" });
+                return BadRequest(new { message = $"Nhóm tùy chọn có ID = {request.OptionGroupId} không tồn tại" });
             }
 
             var entity = new MenuOption
             {
-                OptionGroupId = dto.OptionGroupId,
-                Name = dto.Name,
-                ExtraPrice = dto.ExtraPrice,
-                IsAvailable = dto.IsAvailable
+                OptionGroupId = request.OptionGroupId,
+                Name = request.Name,
+                ExtraPrice = request.ExtraPrice,
+                IsAvailable = request.IsAvailable
             };
 
             _db.MenuOptions.Add(entity);
@@ -47,7 +48,7 @@ namespace MenuService.Controllers
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> Update(int id, MenuOptionDto dto)
+        public async Task<IActionResult> Update(int id, UpdateOptionRequest request)
         {
             var entity = await _db.MenuOptions.FindAsync(id);
             if (entity is null)
@@ -55,16 +56,16 @@ namespace MenuService.Controllers
                 return NotFound(new { message = $"Không tìm thấy tùy chọn có ID = {id}" });
             }
 
-            var groupExists = await _db.MenuOptionGroups.AnyAsync(g => g.Id == dto.OptionGroupId);
+            var groupExists = await _db.MenuOptionGroups.AnyAsync(g => g.Id == request.OptionGroupId);
             if (!groupExists)
             {
-                return BadRequest(new { message = $"Nhóm tùy chọn có ID = {dto.OptionGroupId} không tồn tại" });
+                return BadRequest(new { message = $"Nhóm tùy chọn có ID = {request.OptionGroupId} không tồn tại" });
             }
 
-            entity.OptionGroupId = dto.OptionGroupId;
-            entity.Name = dto.Name;
-            entity.ExtraPrice = dto.ExtraPrice;
-            entity.IsAvailable = dto.IsAvailable;
+            entity.OptionGroupId = request.OptionGroupId;
+            entity.Name = request.Name;
+            entity.ExtraPrice = request.ExtraPrice;
+            entity.IsAvailable = request.IsAvailable;
 
             await _db.SaveChangesAsync();
 
@@ -87,10 +88,10 @@ namespace MenuService.Controllers
             return Ok();
         }
 
-        private IQueryable<MenuOptionResponseDto> GetMenuOptionResponses(bool includeOptionGroup = false) =>
+        private IQueryable<OptionDetailResponse> GetMenuOptionResponses(bool includeOptionGroup = false) =>
             _db.MenuOptions
                 .AsNoTracking()
-                .Select(o => new MenuOptionResponseDto
+                .Select(o => new OptionDetailResponse
                 {
                     Id = o.Id,
                     OptionGroupId = o.OptionGroupId,
@@ -98,18 +99,18 @@ namespace MenuService.Controllers
                     ExtraPrice = o.ExtraPrice,
                     IsAvailable = o.IsAvailable,
                     OptionGroup = includeOptionGroup
-                        ? new OptionGroupResponseDto
+                        ? new OptionGroupDetailResponse
                         {
                             Id = o.OptionGroup.Id,
                             Name = o.OptionGroup.Name,
-                            Options = o.OptionGroup.MenuOptions.Select(sibling => new OptionResponseDto
+                            Options = o.OptionGroup.MenuOptions.Select(sibling => new OptionResponse
                             {
                                 Id = sibling.Id,
                                 Name = sibling.Name,
                                 ExtraPrice = sibling.ExtraPrice,
                                 IsAvailable = sibling.IsAvailable
                             }).ToList(),
-                            MenuItems = o.OptionGroup.MenuItems.Select(m => new MenuItemResponseDto
+                            MenuItems = o.OptionGroup.MenuItems.Select(m => new MenuItemResponse
                             {
                                 Id = m.Id,
                                 CategoryId = m.CategoryId,

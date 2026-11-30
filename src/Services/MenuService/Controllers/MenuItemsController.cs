@@ -1,5 +1,6 @@
 ﻿using MenuService.Models;
-using MenuService.ViewModels;
+using MenuService.DTOs.Menu.MenuItems;
+using MenuService.DTOs.Menu.OptionGroups;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -26,21 +27,21 @@ namespace MenuService.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(MenuItemDto dto)
+        public async Task<IActionResult> Create(CreateMenuItemRequest request)
         {
             var now = DateTime.Now;
             var optionGroups = await _db.MenuOptionGroups
-                .Where(g => dto.OptionGroupIds.Contains(g.Id))
+                .Where(g => request.OptionGroupIds.Contains(g.Id))
                 .ToListAsync();
 
             var entity = new MenuItem
             {
-                CategoryId = dto.CategoryId,
-                Name = dto.Name,
-                Description = dto.Description,
-                Price = dto.Price,
-                ImageUrl = dto.ImageUrl,
-                IsAvailable = dto.IsAvailable,
+                CategoryId = request.CategoryId,
+                Name = request.Name,
+                Description = request.Description,
+                Price = request.Price,
+                ImageUrl = request.ImageUrl,
+                IsAvailable = request.IsAvailable,
                 OptionGroups = optionGroups,
                 CreatedAt = now,
                 UpdatedAt = now
@@ -67,7 +68,7 @@ namespace MenuService.Controllers
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> Update(int id, MenuItemDto dto)
+        public async Task<IActionResult> Update(int id, UpdateMenuItemRequest request)
         {
             var entity = await _db.MenuItems
                 .Include(m => m.OptionGroups)
@@ -78,15 +79,15 @@ namespace MenuService.Controllers
                 return NotFound(new { message = $"Không tìm thấy món ăn có ID = {id}" });
             }
 
-            entity.CategoryId = dto.CategoryId;
-            entity.Name = dto.Name;
-            entity.Description = dto.Description;
-            entity.Price = dto.Price;
-            entity.ImageUrl = dto.ImageUrl;
-            entity.IsAvailable = dto.IsAvailable;
+            entity.CategoryId = request.CategoryId;
+            entity.Name = request.Name;
+            entity.Description = request.Description;
+            entity.Price = request.Price;
+            entity.ImageUrl = request.ImageUrl;
+            entity.IsAvailable = request.IsAvailable;
 
             var optionGroups = await _db.MenuOptionGroups
-                .Where(g => dto.OptionGroupIds.Contains(g.Id))
+                .Where(g => request.OptionGroupIds.Contains(g.Id))
                 .ToListAsync();
 
             entity.OptionGroups.Clear();
@@ -103,10 +104,10 @@ namespace MenuService.Controllers
             return Ok(response);
         }
 
-        private IQueryable<MenuItemResponseDto> GetMenuItemResponses(bool includeOptionGroups = true) =>
+        private IQueryable<MenuItemDetailResponse> GetMenuItemResponses(bool includeOptionGroups = true) =>
             _db.MenuItems
                 .AsNoTracking()
-                .Select(m => new MenuItemResponseDto
+                .Select(m => new MenuItemDetailResponse
                 {
                     Id = m.Id,
                     CategoryId = m.CategoryId,
@@ -118,11 +119,11 @@ namespace MenuService.Controllers
                     CreatedAt = m.CreatedAt,
                     UpdatedAt = m.UpdatedAt,
                     OptionGroups = includeOptionGroups
-                        ? m.OptionGroups.Select(g => new OptionGroupResponseDto
+                        ? m.OptionGroups.Select(g => new OptionGroupDetailResponse
                         {
                             Id = g.Id,
                             Name = g.Name,
-                            Options = g.MenuOptions.Select(o => new OptionResponseDto
+                            Options = g.MenuOptions.Select(o => new OptionResponse
                             {
                                 Id = o.Id,
                                 Name = o.Name,

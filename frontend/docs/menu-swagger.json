@@ -24,17 +24,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CategoryDto"
+                "$ref": "#/components/schemas/CreateCategoryRequest"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/CategoryDto"
+                "$ref": "#/components/schemas/CreateCategoryRequest"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/CategoryDto"
+                "$ref": "#/components/schemas/CreateCategoryRequest"
               }
             }
           }
@@ -108,17 +108,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CategoryDto"
+                "$ref": "#/components/schemas/UpdateCategoryRequest"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/CategoryDto"
+                "$ref": "#/components/schemas/UpdateCategoryRequest"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/CategoryDto"
+                "$ref": "#/components/schemas/UpdateCategoryRequest"
               }
             }
           }
@@ -149,17 +149,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/MenuItemDto"
+                "$ref": "#/components/schemas/CreateMenuItemRequest"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/MenuItemDto"
+                "$ref": "#/components/schemas/CreateMenuItemRequest"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/MenuItemDto"
+                "$ref": "#/components/schemas/CreateMenuItemRequest"
               }
             }
           }
@@ -233,17 +233,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/MenuItemDto"
+                "$ref": "#/components/schemas/UpdateMenuItemRequest"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/MenuItemDto"
+                "$ref": "#/components/schemas/UpdateMenuItemRequest"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/MenuItemDto"
+                "$ref": "#/components/schemas/UpdateMenuItemRequest"
               }
             }
           }
@@ -274,17 +274,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/MenuOptionGroupDto"
+                "$ref": "#/components/schemas/CreateOptionGroupRequest"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/MenuOptionGroupDto"
+                "$ref": "#/components/schemas/CreateOptionGroupRequest"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/MenuOptionGroupDto"
+                "$ref": "#/components/schemas/CreateOptionGroupRequest"
               }
             }
           }
@@ -337,17 +337,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/MenuOptionGroupDto"
+                "$ref": "#/components/schemas/UpdateOptionGroupRequest"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/MenuOptionGroupDto"
+                "$ref": "#/components/schemas/UpdateOptionGroupRequest"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/MenuOptionGroupDto"
+                "$ref": "#/components/schemas/UpdateOptionGroupRequest"
               }
             }
           }
@@ -399,17 +399,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/MenuOptionDto"
+                "$ref": "#/components/schemas/CreateOptionRequest"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/MenuOptionDto"
+                "$ref": "#/components/schemas/CreateOptionRequest"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/MenuOptionDto"
+                "$ref": "#/components/schemas/CreateOptionRequest"
               }
             }
           }
@@ -462,17 +462,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/MenuOptionDto"
+                "$ref": "#/components/schemas/UpdateOptionRequest"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/MenuOptionDto"
+                "$ref": "#/components/schemas/UpdateOptionRequest"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/MenuOptionDto"
+                "$ref": "#/components/schemas/UpdateOptionRequest"
               }
             }
           }
@@ -508,7 +508,7 @@
   },
   "components": {
     "schemas": {
-      "CategoryDto": {
+      "CreateCategoryRequest": {
         "required": [
           "name"
         ],
@@ -525,7 +525,24 @@
         },
         "additionalProperties": false
       },
-      "MenuItemDto": {
+      "UpdateCategoryRequest": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "isActive": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateMenuItemRequest": {
         "required": [
           "name"
         ],
@@ -570,7 +587,52 @@
         },
         "additionalProperties": false
       },
-      "MenuOptionDto": {
+      "UpdateMenuItemRequest": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "categoryId": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "name": {
+            "maxLength": 150,
+            "minLength": 1,
+            "type": "string"
+          },
+          "description": {
+            "maxLength": 500,
+            "type": "string",
+            "nullable": true
+          },
+          "price": {
+            "minimum": 0,
+            "type": "number",
+            "format": "double"
+          },
+          "imageUrl": {
+            "maxLength": 500,
+            "type": "string",
+            "nullable": true
+          },
+          "isAvailable": {
+            "type": "boolean"
+          },
+          "optionGroupIds": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int32"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateOptionRequest": {
         "required": [
           "name",
           "optionGroupId"
@@ -597,7 +659,48 @@
         },
         "additionalProperties": false
       },
-      "MenuOptionGroupDto": {
+      "UpdateOptionRequest": {
+        "required": [
+          "name",
+          "optionGroupId"
+        ],
+        "type": "object",
+        "properties": {
+          "optionGroupId": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          },
+          "extraPrice": {
+            "minimum": 0,
+            "type": "number",
+            "format": "double"
+          },
+          "isAvailable": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": false
+      },
+      "CreateOptionGroupRequest": {
+        "required": [
+          "name"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "maxLength": 100,
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      },
+      "UpdateOptionGroupRequest": {
         "required": [
           "name"
         ],

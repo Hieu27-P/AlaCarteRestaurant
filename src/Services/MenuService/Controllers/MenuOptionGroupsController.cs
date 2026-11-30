@@ -1,5 +1,6 @@
 ﻿using MenuService.Models;
-using MenuService.ViewModels;
+using MenuService.DTOs.Menu.MenuItems;
+using MenuService.DTOs.Menu.OptionGroups;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -24,11 +25,11 @@ namespace MenuService.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(MenuOptionGroupDto dto)
+        public async Task<IActionResult> Create(CreateOptionGroupRequest request)
         {
             var entity = new MenuOptionGroup
             {
-                Name = dto.Name
+                Name = request.Name
             };
 
             _db.MenuOptionGroups.Add(entity);
@@ -39,7 +40,7 @@ namespace MenuService.Controllers
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> Update(int id, MenuOptionGroupDto dto)
+        public async Task<IActionResult> Update(int id, UpdateOptionGroupRequest request)
         {
             var entity = await _db.MenuOptionGroups.FindAsync(id);
             if (entity is null)
@@ -47,7 +48,7 @@ namespace MenuService.Controllers
                 return NotFound(new { message = $"Không tìm thấy nhóm tùy chọn có ID = {id}" });
             }
 
-            entity.Name = dto.Name;
+            entity.Name = request.Name;
 
             await _db.SaveChangesAsync();
 
@@ -70,15 +71,15 @@ namespace MenuService.Controllers
             return Ok();
         }
 
-        private IQueryable<OptionGroupResponseDto> GetOptionGroupResponses(bool includeRelations = false) =>
+        private IQueryable<OptionGroupDetailResponse> GetOptionGroupResponses(bool includeRelations = false) =>
             _db.MenuOptionGroups
                 .AsNoTracking()
-                .Select(g => new OptionGroupResponseDto
+                .Select(g => new OptionGroupDetailResponse
                 {
                     Id = g.Id,
                     Name = g.Name,
                     Options = includeRelations
-                        ? g.MenuOptions.Select(o => new OptionResponseDto
+                        ? g.MenuOptions.Select(o => new OptionResponse
                         {
                             Id = o.Id,
                             Name = o.Name,
@@ -87,7 +88,7 @@ namespace MenuService.Controllers
                         }).ToList()
                         : null,
                     MenuItems = includeRelations
-                        ? g.MenuItems.Select(m => new MenuItemResponseDto
+                        ? g.MenuItems.Select(m => new MenuItemResponse
                         {
                             Id = m.Id,
                             CategoryId = m.CategoryId,

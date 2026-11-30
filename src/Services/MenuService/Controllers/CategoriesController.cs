@@ -1,5 +1,7 @@
 ﻿using MenuService.Models;
-using MenuService.ViewModels;
+using MenuService.DTOs.Menu.Categories;
+using MenuService.DTOs.Menu.MenuItems;
+using MenuService.DTOs.Menu.OptionGroups;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
@@ -24,12 +26,12 @@ namespace MenuService.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(CategoryDto dto)
+        public async Task<IActionResult> Create(CreateCategoryRequest request)
         {
             var entity = new Category
             {
-                Name = dto.Name,
-                IsActive = dto.IsActive,
+                Name = request.Name,
+                IsActive = request.IsActive,
                 CreatedAt = DateTime.Now,
                 UpdatedAt = DateTime.Now
             };
@@ -53,14 +55,14 @@ namespace MenuService.Controllers
         }
 
         [HttpPut("{id}")]
-        public async Task<IActionResult> Update(int id, CategoryDto dto)
+        public async Task<IActionResult> Update(int id, UpdateCategoryRequest request)
         {
             var entity = await _db.Categories.FindAsync(id);
             if (entity is null)
                 return NotFound(new { message = "Không tìm thấy danh mục" });
 
-            entity.Name = dto.Name;
-            entity.IsActive = dto.IsActive;
+            entity.Name = request.Name;
+            entity.IsActive = request.IsActive;
             entity.UpdatedAt = DateTime.Now;
 
             await _db.SaveChangesAsync();
@@ -68,10 +70,10 @@ namespace MenuService.Controllers
             return Ok(response);
         }
 
-        private IQueryable<CategoryDetailResponseDto> GetCategoryResponses(bool includeMenuItems = false) =>
+        private IQueryable<CategoryDetailResponse> GetCategoryResponses(bool includeMenuItems = false) =>
             _db.Categories
                 .AsNoTracking()
-                .Select(c => new CategoryDetailResponseDto
+                .Select(c => new CategoryDetailResponse
                 {
                     Id = c.Id,
                     Name = c.Name,
@@ -79,7 +81,7 @@ namespace MenuService.Controllers
                     CreatedAt = c.CreatedAt,
                     UpdatedAt = c.UpdatedAt,
                     MenuItems = includeMenuItems
-                        ? c.MenuItems.Select(m => new MenuItemResponseDto
+                        ? c.MenuItems.Select(m => new MenuItemDetailResponse
                         {
                             Id = m.Id,
                             CategoryId = m.CategoryId,
@@ -90,11 +92,11 @@ namespace MenuService.Controllers
                             IsAvailable = m.IsAvailable,
                             CreatedAt = m.CreatedAt,
                             UpdatedAt = m.UpdatedAt,
-                            OptionGroups = m.OptionGroups.Select(g => new OptionGroupResponseDto
+                            OptionGroups = m.OptionGroups.Select(g => new OptionGroupDetailResponse
                             {
                                 Id = g.Id,
                                 Name = g.Name,
-                                Options = g.MenuOptions.Select(o => new OptionResponseDto
+                                Options = g.MenuOptions.Select(o => new OptionResponse
                                 {
                                     Id = o.Id,
                                     Name = o.Name,
