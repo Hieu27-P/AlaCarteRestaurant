@@ -1,10 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
-import { menuOptionService } from '../services/menuOptionService';
-import { menuOptionGroupService } from '../services/menuOptionGroupService';
+import { menuOptionService } from '../api/menuOptionService';
+import { menuOptionGroupService } from '../api/menuOptionGroupService';
 import type { MenuOptionDto, MenuOptionResponseDto } from '../types/menuOption';
 import type { OptionGroupResponseDto } from '../types/menuOptionGroup';
-import { getErrorMessage } from '../utils/getErrorMessage';
+import { getErrorMessage } from '../../../utils/getErrorMessage';
 
 async function getMenuOptionPageData() {
   return Promise.all([

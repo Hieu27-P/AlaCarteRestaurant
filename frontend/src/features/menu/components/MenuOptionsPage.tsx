@@ -10,11 +10,11 @@ import {
   Trash2,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import ConfirmDialog from '../components/ConfirmDialog';
-import Modal from '../components/Modal';
+import ConfirmDialog from '../../../components/ui/ConfirmDialog';
+import Modal from '../../../components/ui/Modal';
 import { useMenuOptions } from '../hooks/useMenuOptions';
 import type { MenuOptionDto, MenuOptionResponseDto } from '../types/menuOption';
-import { formatCurrencyVnd } from '../utils/formatCurrencyVnd';
+import { formatCurrencyVnd } from '../../../utils/formatCurrencyVnd';
 
 type ModalState =
   | { kind: 'form'; option?: MenuOptionResponseDto }

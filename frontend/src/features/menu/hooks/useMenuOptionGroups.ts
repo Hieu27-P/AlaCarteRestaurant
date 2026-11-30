@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
-import { menuOptionGroupService } from '../services/menuOptionGroupService';
+import { menuOptionGroupService } from '../api/menuOptionGroupService';
 import type {
   MenuOptionGroupDto,
   OptionGroupResponseDto,
 } from '../types/menuOptionGroup';
-import { getErrorMessage } from '../utils/getErrorMessage';
+import { getErrorMessage } from '../../../utils/getErrorMessage';
 
 export function useMenuOptionGroups() {
   const [optionGroups, setOptionGroups] = useState<OptionGroupResponseDto[]>([]);

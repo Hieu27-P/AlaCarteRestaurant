@@ -11,12 +11,12 @@ import {
   Utensils,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import ConfirmDialog from '../components/ConfirmDialog';
-import Modal from '../components/Modal';
+import ConfirmDialog from '../../../components/ui/ConfirmDialog';
+import Modal from '../../../components/ui/Modal';
 import { useMenuItems } from '../hooks/useMenuItems';
 import type { MenuItemDto, MenuItemResponseDto } from '../types/menuItem';
-import { formatCurrencyVnd } from '../utils/formatCurrencyVnd';
-import { getErrorMessage } from '../utils/getErrorMessage';
+import { formatCurrencyVnd } from '../../../utils/formatCurrencyVnd';
+import { getErrorMessage } from '../../../utils/getErrorMessage';
 
 type ModalState =
   | { kind: 'form'; item?: MenuItemResponseDto }

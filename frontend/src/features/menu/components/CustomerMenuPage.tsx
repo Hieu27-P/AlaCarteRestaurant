@@ -17,13 +17,13 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { toast } from 'sonner';
-import vegetablePattern from '../../docs/Code/images/bgTinhMocChay.png';
-import restaurantLogo from '../../docs/Code/images/lgTinhMoChay.png';
+import vegetablePattern from '../../../../docs/Code/images/bgTinhMocChay.png';
+import restaurantLogo from '../../../../docs/Code/images/lgTinhMoChay.png';
 import { useCustomerMenu, type MenuItemOptionGroup } from '../hooks/useCustomerMenu';
 import type { MenuItemResponseDto } from '../types/menuItem';
 import type { MenuOptionResponseDto } from '../types/menuOption';
-import { formatCurrencyVnd } from '../utils/formatCurrencyVnd';
-import { getErrorMessage } from '../utils/getErrorMessage';
+import { formatCurrencyVnd } from '../../../utils/formatCurrencyVnd';
+import { getErrorMessage } from '../../../utils/getErrorMessage';
 
 interface CartEntry {
   id: number;

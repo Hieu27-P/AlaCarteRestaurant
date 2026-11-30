@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
-import { categoryService } from '../services/categoryService';
+import { categoryService } from '../api/categoryService';
 import type { CategoryDto, CategoryResponseDto } from '../types/category';
-import { getErrorMessage } from '../utils/getErrorMessage';
+import { getErrorMessage } from '../../../utils/getErrorMessage';
 
 export function useCategories() {
   const [categories, setCategories] = useState<CategoryResponseDto[]>([]);

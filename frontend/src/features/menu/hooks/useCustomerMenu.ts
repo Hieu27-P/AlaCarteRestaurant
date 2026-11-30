@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useState } from 'react';
-import { categoryService } from '../services/categoryService';
-import { menuItemService } from '../services/menuItemService';
-import { menuOptionGroupService } from '../services/menuOptionGroupService';
-import { menuOptionService } from '../services/menuOptionService';
+import { categoryService } from '../api/categoryService';
+import { menuItemService } from '../api/menuItemService';
+import { menuOptionGroupService } from '../api/menuOptionGroupService';
+import { menuOptionService } from '../api/menuOptionService';
 import type { CategoryResponseDto } from '../types/category';
 import type { MenuItemResponseDto } from '../types/menuItem';
 import type { MenuOptionResponseDto } from '../types/menuOption';
 import type { OptionGroupResponseDto } from '../types/menuOptionGroup';
-import { getErrorMessage } from '../utils/getErrorMessage';
+import { getErrorMessage } from '../../../utils/getErrorMessage';
 
 export interface MenuItemOptionGroup {
   group: OptionGroupResponseDto;

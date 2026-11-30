@@ -9,8 +9,8 @@ import {
   Search,
   Trash2,
 } from 'lucide-react';
-import ConfirmDialog from '../components/ConfirmDialog';
-import Modal from '../components/Modal';
+import ConfirmDialog from '../../../components/ui/ConfirmDialog';
+import Modal from '../../../components/ui/Modal';
 import { useMenuOptionGroups } from '../hooks/useMenuOptionGroups';
 import type { OptionGroupResponseDto } from '../types/menuOptionGroup';
 

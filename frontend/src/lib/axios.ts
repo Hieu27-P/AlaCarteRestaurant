@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { env } from '../config/env';
 
 export class ApiError extends Error {
   readonly status?: number;
@@ -30,7 +31,7 @@ function getResponseMessage(data: unknown): string | undefined {
 }
 
 const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:5250',
+  baseURL: env.apiBaseUrl,
 });
 
 apiClient.interceptors.response.use(

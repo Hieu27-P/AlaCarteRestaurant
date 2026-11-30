@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { toast } from 'sonner';
-import { categoryService } from '../services/categoryService';
-import { menuItemService } from '../services/menuItemService';
-import { menuOptionGroupService } from '../services/menuOptionGroupService';
+import { categoryService } from '../api/categoryService';
+import { menuItemService } from '../api/menuItemService';
+import { menuOptionGroupService } from '../api/menuOptionGroupService';
 import type { CategoryResponseDto } from '../types/category';
 import type { MenuItemDto, MenuItemResponseDto } from '../types/menuItem';
 import type { OptionGroupResponseDto } from '../types/menuOptionGroup';
-import { getErrorMessage } from '../utils/getErrorMessage';
+import { getErrorMessage } from '../../../utils/getErrorMessage';
 
 async function getMenuItemPageData() {
   return Promise.all([

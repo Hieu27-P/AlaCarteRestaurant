@@ -1,4 +1,4 @@
-import apiClient from './apiClient';
+import apiClient from '../../../lib/axios';
 import type { MenuItemDto, MenuItemResponseDto } from '../types/menuItem';
 
 const endpoint = '/api/MenuItems';

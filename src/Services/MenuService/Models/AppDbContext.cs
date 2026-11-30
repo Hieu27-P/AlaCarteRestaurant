@@ -1,16 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.EntityFrameworkCore.Metadata;
 
 namespace MenuService.Models
 {
     public partial class AppDbContext : DbContext
     {
-        public AppDbContext()
-        {
-        }
-
         public AppDbContext(DbContextOptions<AppDbContext> options)
             : base(options)
         {
@@ -20,15 +15,6 @@ namespace MenuService.Models
         public virtual DbSet<MenuItem> MenuItems { get; set; } = null!;
         public virtual DbSet<MenuOption> MenuOptions { get; set; } = null!;
         public virtual DbSet<MenuOptionGroup> MenuOptionGroups { get; set; } = null!;
-
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            if (!optionsBuilder.IsConfigured)
-            {
-#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see http://go.microsoft.com/fwlink/?LinkId=723263.
-                optionsBuilder.UseMySql("server=localhost;database=menu_db;user=root", Microsoft.EntityFrameworkCore.ServerVersion.Parse("10.11.16-mariadb"));
-            }
-        }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
