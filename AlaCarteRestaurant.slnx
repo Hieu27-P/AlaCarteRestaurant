@@ -3,4 +3,5 @@
     <Project Path="src/ApiGateways/ApiGateways.csproj" Id="396018e8-802e-4864-af10-5aaa4f7244d3" />
   </Folder>
   <Project Path="src/Services/MenuService/MenuService.csproj" Id="4afb64d9-eefe-4f49-8ab0-0c670c17e0b4" />
+  <Project Path="src/Services/OrderService/OrderService.csproj" Id="0fc0b654-5b33-4547-bd75-f5f57e5d4af1" />
 </Solution>
